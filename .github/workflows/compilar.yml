@@ -1,0 +1,30 @@
+
+name: Compilar APK RutinLocal
+
+on:
+  workflow_dispatch: # Esto te da un botón para compilar cuando vos quieras
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Dar permisos al compilador
+        run: chmod +x gradlew
+
+      - name: Compilar Aplicación (APK)
+        run: ./gradlew assembleDebug
+
+      - name: Subir el APK Generado
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
